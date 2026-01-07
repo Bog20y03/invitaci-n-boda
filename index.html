@@ -156,17 +156,17 @@ function toggleMusic() {
 
 <div class="contenedor">
 <div class="portada">
-    <img src="portada.jpeg" alt="Nuestra Boda">
+    <img src="portada.jpeg" 
 </div>
 
 <h2>Con la bendición de Dios</h2>
-<h1>Yeni <span style="color:#d4a373;">&</span> Jakson</h1>
+<h1> Jakson <span style="color:#d4a373;"> & </span>Yeni</h1>
 
 
 <p class="detalle">Te invitamos a celebrar nuestro matrimonio</p>
 
-<p class="detalle">📅 15 de Febrero de 2026</p>
-<p class="detalle">⏰ 4:00 PM</p>
+<p class="detalle">  14 de Febrero de 2026</p>
+<p class="detalle"> 5:00 PM</p>
 <p class="detalle">
 ⛪ Finca Villa Mary<br>
 Km 1.7 Vía La Cascada, Vereda CAI<br>
@@ -181,10 +181,10 @@ Ibagué – Tolima, Colombia
 </a>
 
 
-<h2>Confirmar Asistencia</h2>
+<h2>Confirma tu Asistencia</h2>
 
 <div class="opciones">
-  <button onclick="mostrarFormulario()">📝 Formulario</button>
+  <button onclick="mostrarFormulario()"> Formulario</button>
   <button onclick="confirmarWhats()">💬 WhatsApp</button>
 </div>
 
@@ -200,13 +200,16 @@ Ibagué – Tolima, Colombia
     <option>0</option>
     <option>1</option>
     <option>2</option>
-    <option>3+</option>
+    <option>3</option>
+    <option>4</option>
+    <option>5</option>
+    <option>6+</option>
   </select>
 
   <label>¿Asistirás?</label>
   <select id="asiste">
-    <option>Sí</option>
-    <option>No</option>
+    <option>Sí, allá estaré</option>
+    <option>No, no puedo</option>
   </select>
 
   <button class="enviar" type="button" onclick="enviarFormulario()">
@@ -224,7 +227,7 @@ function mostrarFormulario() {
 }
 
 function confirmarWhats() {
-  const msg = encodeURIComponent("Hola, confirmo mi asistencia a su boda 💍");
+  const msg = encodeURIComponent("Hola, confirmo mi asistencia a tu boda 💍. Nombre:      La cantidad de personas que asistiremos son:   ");
   window.open("https://wa.me/573176074331?text=" + msg);
 }
 
@@ -240,7 +243,7 @@ function enviarFormulario() {
     method: "POST",
     body: JSON.stringify(datos)
   })
-  .then(() => alert("¡Confirmación enviada! 💖"));
+  .then(() => alert("¡Confirmación enviada! 💖 Dios te bendiga"));
 }
 </script>
 
@@ -248,7 +251,7 @@ function enviarFormulario() {
 
 <!-- 🎵 Música de fondo -->
 <div class="musica">
-    <button onclick="toggleMusic()">🎵 Música</button>
+    <button onclick="toggleMusic()">🎵</button>
     <audio id="audio" loop>
         <source src="musica-boda.mp3" type="audio/mpeg">
     </audio>
