@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra Boda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f8ede3, #fdf6f0);
+  font-family: 'Playfair Display', serif;
+}
+
+.contenedor {
+  max-width: 420px;
+  margin: auto;
+  background: white;
+  padding: 35px 25px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 46px;
+  color: #b68c5a;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.detalle {
+  font-size: 17px;
+  margin: 8px 0;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  background: #b68c5a;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.opciones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.opciones button {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f7b2d9, #cdb4db);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+form {
+  display: none;
+  margin-top: 25px;
+  text-align: left;
+}
+
+label {
+  font-size: 14px;
+  color: #888;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 15px;
+  border-radius: 12px;
+  border: 1px solid #f1c6d8;
+}
+
+.enviar {
+  width: 100%;
+  padding: 12px;
+  background: #b68c5a;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+}
+
+
+.musica {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 999;
+}
+
+.musica button {
+    background: #b68c5a;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 50px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.portada {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.portada img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+    background: #f5f5f5;
+}
+
+.portada img {
+    filter: brightness(0.95);
+}
+
+</style>
+</head>
+<script>
+const audio = document.getElementById("audio");
+let reproduciendo = false;
+
+function toggleMusic() {
+    if (reproduciendo) {
+        audio.pause();
+    } else {
+        audio.play();
+    }
+    reproduciendo = !reproduciendo;
+}
+</script>
+
+<body>
+
+<!-- Música -->
+<audio autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="contenedor">
+<div class="portada">
+    <img src="portada.jpeg" alt="Nuestra Boda">
+</div>
+
+<h2>Con la bendición de Dios</h2>
+<h1>Yeni <span style="color:#d4a373;">&</span> Jakson</h1>
+
+
+<p class="detalle">Te invitamos a celebrar nuestro matrimonio</p>
+
+<p class="detalle">📅 15 de Febrero de 2026</p>
+<p class="detalle">⏰ 4:00 PM</p>
+<p class="detalle">
+⛪ Finca Villa Mary<br>
+Km 1.7 Vía La Cascada, Vereda CAI<br>
+Ibagué – Tolima, Colombia
+</p>
+
+
+<a class="boton" 
+   href="https://www.bing.com/maps/directions?ty=0&v=2&sV=1&style=r&rtp=%7Epos.4.484119892120361_-75.24913787841797__Finca%2520Villa%2520Mary%2520Ibagu%25C3%25A9_&mode=d&cp=4.484120%7E-75.249138&lvl=16" 
+   target="_blank">
+📍 Cómo llegar
+</a>
+
+
+<h2>Confirmar Asistencia</h2>
+
+<div class="opciones">
+  <button onclick="mostrarFormulario()">📝 Formulario</button>
+  <button onclick="confirmarWhats()">💬 WhatsApp</button>
+</div>
+
+<form id="formulario">
+  <label>Nombre Completo</label>
+  <input id="nombre" required>
+
+  <label>Correo Electrónico</label>
+  <input id="correo" type="email">
+
+  <label>Acompañantes</label>
+  <select id="acompanantes">
+    <option>0</option>
+    <option>1</option>
+    <option>2</option>
+    <option>3+</option>
+  </select>
+
+  <label>¿Asistirás?</label>
+  <select id="asiste">
+    <option>Sí</option>
+    <option>No</option>
+  </select>
+
+  <button class="enviar" type="button" onclick="enviarFormulario()">
+    Enviar Confirmación
+  </button>
+</form>
+
+</div>
+
+<script>
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbzjCstQqFCW9_Bxj2czcbYmkxcnKYx0CsD8k_eil4k6eGQTj7sauNProndqMKH066KCxg/exec";
+
+function mostrarFormulario() {
+  document.getElementById("formulario").style.display = "block";
+}
+
+function confirmarWhats() {
+  const msg = encodeURIComponent("Hola, confirmo mi asistencia a su boda 💍");
+  window.open("https://wa.me/573176074331?text=" + msg);
+}
+
+function enviarFormulario() {
+  const datos = {
+    nombre: nombre.value,
+    correo: correo.value,
+    acompanantes: acompanantes.value,
+    asiste: asiste.value
+  };
+
+  fetch(URL_SCRIPT, {
+    method: "POST",
+    body: JSON.stringify(datos)
+  })
+  .then(() => alert("¡Confirmación enviada! 💖"));
+}
+</script>
+
+</body>
+
+<!-- 🎵 Música de fondo -->
+<div class="musica">
+    <button onclick="toggleMusic()">🎵 Música</button>
+    <audio id="audio" loop>
+        <source src="musica-boda.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+</html>
